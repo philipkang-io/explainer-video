@@ -2,6 +2,10 @@
 
 Turn any topic, doc, URL, or codebase into a polished ~60-second narrated explainer video with word-synced captions, music, sound effects, and architecture diagrams using Claude Code, Codex, Gemini CLI, Cursor, or your favorite agent.
 
+[![Explainer Video 20-second sizzler demo](assets/demo-preview.gif)](assets/demo.mp4)
+
+[Watch the full 20-second 1080p sizzler with sound (`assets/demo.mp4`)](https://github.com/philipkang-io/explainer-video/raw/main/assets/demo.mp4) — generated end-to-end with this skill using zero API keys.
+
 ## Problem
 
 Making a clear 60-second explainer or product demo video by hand takes hours in After Effects or Keynote. Asking an AI agent from scratch usually produces static slide decks, broken timing, or requires paid video/TTS API keys just to test a draft.

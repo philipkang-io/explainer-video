@@ -263,8 +263,9 @@
    * Reveal all elements matching `.stage-<id>` across the 3 boil frames with a crisp pop-in.
    */
   function revealStage(tl, stageClass, startTime, duration = 0.45) {
+    const sel = String(stageClass).startsWith(".") ? stageClass : `.${stageClass}`;
     tl.fromTo(
-      `.${stageClass}`,
+      sel,
       { opacity: 0, y: 14 },
       { opacity: 1, y: 0, duration, ease: "power2.out" },
       startTime
