@@ -1,0 +1,12 @@
+{
+  "name": "Video Slater",
+  "accent": "#FF6C37",
+  "accentSoft": "rgba(255, 108, 55, 0.16)",
+  "bg": "#0B0E14",
+  "surface": "#131926",
+  "ink": "#F4F6FA",
+  "muted": "#94A3B8",
+  "fontDisplay": "Inter, system-ui, sans-serif",
+  "fontMono": "JetBrains Mono, ui-monospace, monospace",
+  "watermarkText": ""
+}

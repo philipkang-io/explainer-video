@@ -1,0 +1,11 @@
+node_modules/
+.env
+.venv/
+.hyperframes/
+videos/
+work/
+renders/
+*.mp4
+*.wav
+*.mp3
+.DS_Store

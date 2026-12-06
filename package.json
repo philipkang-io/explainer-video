@@ -1,0 +1,19 @@
+{
+  "name": "explainer-video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI agent skill that turns any topic, doc, URL, or codebase into a ~60s narrated, word-captioned explainer video on HyperFrames.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/philipkang-io/explainer-video"
+  },
+  "scripts": {
+    "setup": "bash skills/explainer-video/scripts/setup.sh",
+    "audio": "node skills/explainer-video/scripts/audio.mjs",
+    "sfx": "node skills/explainer-video/scripts/sfx.mjs",
+    "qa": "node skills/explainer-video/scripts/qa.mjs",
+    "render": "node skills/explainer-video/scripts/render.mjs"
+  }
+}

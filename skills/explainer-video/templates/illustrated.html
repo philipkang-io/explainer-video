@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Explainer Video — Illustrated Sketchbook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --vs-bg: #f6f0e4;
+        --vs-ink: #1c1917;
+        --vs-muted: #57534e;
+        --vs-accent: #c2410c;
+        --vs-blue: #1d4ed8;
+        --vs-gold: #d97706;
+        --vs-font-serif: "Fraunces", Georgia, serif;
+        --vs-font-hand: "Caveat", cursive;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--vs-bg); color: var(--vs-ink); font-family: var(--vs-font-serif); }
+
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--vs-bg); }
+
+      /* Continuous 4x2 serpentine sketchbook canvas (scale to 7680x2160 for full 8-panel videos) */
+      #sketch-world {
+        position: absolute; left: 0; top: 0; width: 3840px; height: 2160px;
+        background-color: var(--vs-bg);
+        background-image:
+          linear-gradient(rgba(120, 113, 108, 0.08) 1px, transparent 1px),
+          radial-gradient(rgba(28, 25, 23, 0.05) 1px, transparent 1px);
+        background-size: 100% 44px, 22px 22px;
+      }
+      #world-svg { position: absolute; inset: 0; width: 3840px; height: 2160px; }
+
+      .sketch-heading { font-family: var(--vs-font-serif); font-size: 64px; font-weight: 800; fill: var(--vs-ink); }
+      .hand-note { font-family: var(--vs-font-hand); font-size: 46px; font-weight: 700; fill: var(--vs-accent); }
+
+      #caption-layer {
+        position: absolute; left: 0; right: 0; bottom: 58px; height: 110px;
+        display: grid; place-items: center; pointer-events: none; overflow: visible; z-index: 30;
+      }
+      .vs-caption-group {
+        position: absolute; width: fit-content; max-width: 1480px; text-align: center;
+        font-family: var(--vs-font-serif); font-size: 44px; font-weight: 600; color: var(--vs-muted);
+        background: linear-gradient(90deg, transparent, rgba(246, 240, 228, 0.94) 12%, rgba(246, 240, 228, 0.94) 88%, transparent);
+        padding: 10px 48px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="12">
+      <div id="sketch-world">
+        <svg id="world-svg" viewBox="0 0 3840 2160" fill="none"></svg>
+      </div>
+      <div id="caption-layer"></div>
+
+      <!-- Example audio & SFX wiring (uncomment when assets exist)
+      <audio id="vo-b01" data-start="2.6" data-duration="6.3" data-track-index="2" data-volume="1.0" src="assets/voice/b01.wav"></audio>
+      <audio id="bgm" data-start="0" data-duration="12" data-track-index="8" data-volume="0.14" src="assets/bgm/track.wav"></audio>
+      <audio id="sfx-pan-1" data-start="2.4" data-duration="0.48" data-track-index="9" data-volume="0.45" src="assets/sfx/page_pan.wav"></audio>
+      <audio id="sfx-pen-1" data-start="3.5" data-duration="0.34" data-track-index="10" data-volume="0.34" src="assets/sfx/pencil_stroke.wav"></audio>
+      <audio id="sfx-chime-outro" data-start="9.0" data-duration="0.82" data-track-index="11" data-volume="0.36" src="assets/sfx/ink_chime.wav"></audio>
+      -->
+    </div>
+
+    <script src="./illustrated.js"></script>
+    <script src="./word_timings.js"></script>
+    <script src="./captions.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const svg = document.getElementById("world-svg");
+      const { mountBoilGroup, revealStage, svgEl } = window.VideoSlaterSketch;
+
+      // Serpentine grid: Intro (0,0) -> Scene 1 (1920,0) -> Outro (1920,1080)
+      mountBoilGroup(svg, tl, 0, 12, 8, (sk, g) => {
+        // Panel 0: Intro Slate (0, 0)
+        g.appendChild(sk.rect(180, 140, 1560, 760, { stroke: "#1c1917", strokeWidth: 4 }));
+        const intro = svgEl("text", { x: 960, y: 500, class: "sketch-heading", "text-anchor": "middle" });
+        intro.textContent = "Your Topic in 60 Seconds";
+        g.appendChild(intro);
+        g.appendChild(sk.line(620, 540, 1300, 540, { stroke: "#c2410c", strokeWidth: 5 }));
+
+        // Panel 1: Sketch Vignette (1920, 0) with staged progressive reveal
+        const h1 = svgEl("text", { x: 2060, y: 170, class: "sketch-heading" });
+        h1.textContent = "One sketchbook, drawn alive.";
+        g.appendChild(h1);
+        g.appendChild(sk.line(2060, 194, 2800, 194, { stroke: "#c2410c", strokeWidth: 5 }));
+
+        const stage1 = svgEl("g", { class: "stage-1" });
+        stage1.appendChild(sk.circle(2440, 520, 130, { wash: "#fbbf24", hatch: "#d97706", strokeWidth: 5 }));
+        stage1.appendChild(sk.stickFigure(2180, 550, 1.35, "pull-left", { stroke: "#1c1917" }));
+        g.appendChild(stage1);
+
+        const stage2 = svgEl("g", { class: "stage-2" });
+        stage2.appendChild(sk.curvedArrow(2620, 520, 3140, 520, -60, { stroke: "#c2410c", strokeWidth: 5 }));
+        stage2.appendChild(sk.highlight(3180, 468, 360, 76, "#fde68a"));
+        const note = svgEl("text", { x: 3200, y: 522, class: "hand-note" });
+        note.textContent = "key insight!";
+        stage2.appendChild(note);
+        g.appendChild(stage2);
+
+        // Panel 2: Outro Conclusion (1920, 1080) — straight down from Panel 1
+        g.appendChild(sk.rect(2100, 1220, 1560, 760, { stroke: "#1c1917", strokeWidth: 4 }));
+        const outro = svgEl("text", { x: 2880, y: 1580, class: "sketch-heading", "text-anchor": "middle" });
+        outro.textContent = "One crisp takeaway.";
+        g.appendChild(outro);
+      }, 42);
+
+      // Serpentine camera pans (no diagonal flyovers) + progressive reveals
+      tl.fromTo("#sketch-world", { x: 0, y: 0 }, { x: -1920, y: 0, duration: 1.0, ease: "power2.inOut" }, 2.3);
+      revealStage(tl, ".stage-1", 3.2, 0.45);
+      revealStage(tl, ".stage-2", 4.6, 0.5);
+      tl.to("#sketch-world", { x: -1920, y: -1080, duration: 1.0, ease: "power2.inOut" }, 8.6);
+
+      if (window.mountVideoSlaterCaptions && window.__VIDEO_SLATER_AUDIO__?.words) {
+        window.mountVideoSlaterCaptions(tl, document.getElementById("caption-layer"), window.__VIDEO_SLATER_AUDIO__.words);
+      }
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
