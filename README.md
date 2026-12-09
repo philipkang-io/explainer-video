@@ -27,6 +27,14 @@ It handles the full pipeline automatically:
 - **Intro & outro bookends** so every video opens with a title slate and closes with a clear takeaway recap.
 - **Automated + visual QA** checking lint, runtime errors, freeze frames, audio loudness, and a contact sheet before final render.
 
+## Sample: Quantum Computing
+
+A full ~65-second **Motion Graphics** explainer generated end-to-end with `/explainer-video`—walking from classical sequential search to qubit wave interference and a 3-qubit Grover walkthrough with animated amplitude bars, local narration, and word-synced captions.
+
+[![Quantum Computing explainer video sample](assets/quantum-computing-preview.gif)](assets/quantum-computing.mp4)
+
+[Watch the full 65-second 1080p Quantum Computing explainer with sound (`assets/quantum-computing.mp4`)](https://github.com/philipkang-io/explainer-video/raw/main/assets/quantum-computing.mp4)
+
 ## How to install
 
 Paste this into Claude Code, Codex, Gemini CLI, or Cursor:

@@ -6,7 +6,7 @@ videos/
 work/
 renders/
 *.mp4
-!assets/demo.mp4
+!assets/*.mp4
 *.wav
 *.mp3
 .DS_Store
